@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Modbus Command Configuration</title>
+  <link rel="stylesheet" type="text/css" href="/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</head>  
+
+  <label id="counter">0</label>
+  <h1>KelpNet Configuration</h1>
+
+  <h2>Status</h2>   
+  <table class="stsTable">
+    <tr>
+      <th>Running</th>
+      <td id="running">false</td>
+    </tr>
+    <tr>
+      <th>Config Saved</th>
+      <td id="saved"><%= status["saved"]%></td>
+      <th><form action="/save" method="POST">    
+        <button type="submit">Save</button>
+      </form></th>
+    </tr>
+  </table>
+
+  <form class = "stdForm", action="/setdevice" method="POST">
+    <h2>Device Configuration</h2>
+
+    <table>      
+      <tr>
+        <th>Current Settings:</th>
+        <th>Site_ID:</th>
+        <td>
+          <%= deviceSettings["site_id"] %>
+        </td>    
+        <th>Device_ID:</th>
+        <td>
+          <%= deviceSettings["device_id"] %>
+        </td>         
+        <th>Mode:</th>      
+        <td>
+          <%= deviceSettings["deviceMode"] %>
+        </td> 
+      </tr>
+      <tr>
+        <th>Edit Settings:</th>
+      </tr>
+      <tr>
+        <td>
+          
+          <label for="siteidSelection">Site id:</label>
+          <% if (deviceSettings["deviceMode"] == "remote") { %>
+            <input type="text" name="siteidSelection" id="siteidSelection" disabled><br>
+          <% } else { %>            
+            <input type="text" name="siteidSelection" id="siteidSelection" value=<%= deviceSettings["site_id"] %>><br>
+          <% } %>
+          <label for="deviceidSelection">Device id:</label>
+          <input type="text" name="deviceidSelection" id="deviceidSelection" value=<%= deviceSettings["device_id"] %>><br>
+      
+          <label for="modeSelection">Device Mode:</label>
+          <select name="modeSelection" id="modeSelection">
+            <option selected="selected" value="gateway">Gateway</option>
+            <option value="remote">Remote</option>
+          </select><br>
+        </td>
+      </tr> 
+    
+    </table>
+
+
+
+    <button type="submit">Submit</button>
+  </form>  
+
+  <form class = "stdForm", action="/setport" method="POST">   
+    <h2>Serial Port Configuration</h2>
+    <table class="portTable">
+      <tr>
+        <th>Port 1: </th>   
+        <th>Port 2: </th>         
+      </tr>
+      <tr>
+        <th>Settings:</th>
+        <th>Settings:</th>
+      </tr>
+      <tr>
+        <td>
+          <%= portConfig["port1"]["Baud Rate"] %>
+          <%= portConfig["port1"]["Data Bits"] %>
+          <%= portConfig["port1"]["Parity"] %>
+          <%= portConfig["port1"]["Stop Bits"] %>          
+        </td>        
+        <td>          
+          <%= portConfig["port2"]["Baud Rate"] %>
+          <%= portConfig["port2"]["Data Bits"] %>
+          <%= portConfig["port2"]["Parity"] %>
+          <%= portConfig["port2"]["Stop Bits"] %>
+        </td>
+        <tr>
+          <th>Edit:</th>
+          <th>Edit:</th>
+        </tr>
+      </tr>
+      <tr>
+        <td> 
+          <label for="baudRate1">Baud Rate:</label>
+          <select name="baudRate1" id="baudRate1">
+            <option value="1200">1200</option>
+            <option selected="selected" value="9600">9600 </option>
+            <option value="19200">19200</option>
+            <option value="38400">38400</option>
+            <option value="57600">57600</option>
+            <option value="115200">115200</option>
+          </select><br>
+
+          <label for="dataBits1">Data Bits:</label>
+          <select name="dataBits1" id="dataBits1">
+            <option value="7">7</option>
+            <option selected="selected" value="8">8</option>
+          </select><br>
+  
+          <label for="parity1">Parity:</label>
+          <select name="parity1" id="parity1">
+            <option selected="selected" value="None">None</option>
+            <option value="Even">Even</option>
+            <option value="Odd">Odd</option>
+          </select><br>
+  
+          <label for="stopBits1">Stop Bits:</label>
+          <select name="stopBits1" id="stopBits1">
+            <option selected="selected" value="1">1</option>
+            <option value="2">2</option>
+          </select><br> 
+        </td>
+
+        <td>
+          <label for="baudRate2">Baud Rate:</label>
+          <select name="baudRate2" id="baudRate2">
+            <option value="1200">1200</option>
+            <option selected="selected" value="9600">9600 </option>
+            <option value="19200">19200</option>
+            <option value="38400">38400</option>
+            <option value="57600">57600</option>
+            <option value="115200">115200</option>
+          </select><br>
+  
+          <label for="dataBits2">Data Bits:</label>
+          <select name="dataBits2" id="dataBits2">
+            <option value="7">7</option>
+            <option selected="selected" value="8">8</option>
+          </select><br>
+  
+          <label for="parity2">Parity:</label>
+          <select name="parity2" id="parity2">
+            <option selected="selected" value="None">None</option>
+            <option value="Even">Even</option>
+            <option value="Odd">Odd</option>
+          </select><br>
+  
+          <label for="stopBits2">Stop Bits:</label>
+          <select name="stopBits2" id="stopBits2">
+            <option selected="selected" value="1">1</option>
+            <option value="2">2</option>
+          </select><br>
+        </td> 
+      </tr>      
+    </table>
+    <button type="submit">Submit</button>
+  </form>
+
+  <form class = "stdForm", action="/add" method="POST">        
+    <h2>Add Modbus Command</h2>
+
+    <label for="portSelection">Port Selection:</label>
+    <select name="portSelection" id="portSelection">
+      <option selected="selected" value="port1">Port 1</option>
+      <option value="port2">Port 2</option>
+    </select><br>
+
+    <label for="modbusAddress">Modbus Address (0-247):</label>
+    <input type="number" name="modbusAddress" id="modbusAddress" required><br>
+
+    <label for="pollingInterval">Polling Interval (1-86400 seconds):</label>
+    <input type="number" name="pollingInterval" id="pollingInterval" required><br>
+
+    <label for="timeout">Timeout (1-180 seconds):</label>
+    <input type="number" name="timeout" id="timeout" required><br>
+
+    <label for="modbusFunction">Function:</label>
+    <select name="modbusFunction" id="modbusFunction">
+      <option value="Read Coils">Read Coils</option>
+      <option value="Read Discrete Inputs">Read Discrete Inputs</option>
+      <option selected="selected" value="Read Holding Registers">Read Holding Registers</option>
+      <option value="Read Input Registers">Read Input Registers</option>
+      <option value="Write Single Coil">Write Single Coil</option>
+      <option value="Write Single Register">Write Single Register</option>
+      <option value="Write Multiple Coils">Write Multiple Coils</option>
+      <option value="Write Multiple Registers">Write Multiple Registers</option>
+    </select><br>
+
+    <label for="startingAddress">Starting Address (0-9999):</label>
+    <input type="number" name="startingAddress" id="startingAddress" required><br>
+
+    <label for="numberOfRegisters">Number of Registers (1-125):</label>
+    <input type="number" name="numberOfRegisters" id="numberOfRegisters" required><br>
+        
+    <label for="tagNames">Sensor Tags:</label>
+    <div id="tagContainer"></div>    
+    <button type="submit">Add Command</button>
+  </form>
+
+  <h2>Modbus Commands</h2>
+  <% if (modbusCommands.length > 0) { %>
+    <table class="cmdTable">
+      <tr>
+        <th>Port Selection</th>
+        <th>Modbus Address</th>
+        <th>Polling Interval</th>
+        <th>Timeout</th>
+        <th>Function</th>
+        <th>Starting Address</th>
+        <th>Number of Registers</th>
+        <th>Sensor Tags</th>
+        <th>Actions</th>
+      </tr>
+      <% modbusCommands.forEach((command, index) => { %>
+        <tr>
+          <td><%= command["Port Selection"] %></td>
+          <td><%= command["Modbus Address"] %></td>
+          <td><%= command["Polling Interval"] %></td>
+          <td><%= command["Timeout"] %></td>
+          <td><%= command["Function"] %></td>
+          <td><%= command["Starting Address"] %></td>
+          <td><%= command["Number of Registers"] %></td>
+          <td><%= command["Tag Names"] %></td>
+          <td>
+            <form class = "stdForm", action="/remove" method="POST">
+              <input type="hidden" name="index" value="%= index %">
+              <button type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </table>
+  <% } else { %>
+    <p>No modbus commands found.</p>
+  <% } %>
+</body>
+</html>

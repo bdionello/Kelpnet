@@ -1,0 +1,37 @@
+{
+  "deviceSettings": {
+    "site_id": "Site_Alpha",
+    "device_id": "device_1",
+    "deviceMode": "gateway"
+  },
+  "modbusCommands": [
+    {
+      "Port Selection": "port1",
+      "Modbus Address": 1,
+      "Polling Interval": 60,
+      "Timeout": 10,
+      "Function": "Read Holding Registers",
+      "Starting Address": 0,
+      "Number of Registers": 3,
+      "Tag Names": [
+        "Temperature",
+        "pH",
+        "Turbidity"
+      ]
+    }
+  ],
+  "portConfiguration": {
+    "port1": {
+      "Baud Rate": 9600,
+      "Data Bits": 8,
+      "Parity": "None",
+      "Stop Bits": 1
+    },
+    "port2": {
+      "Baud Rate": 9600,
+      "Data Bits": 8,
+      "Parity": "None",
+      "Stop Bits": 1
+    }
+  }
+}
